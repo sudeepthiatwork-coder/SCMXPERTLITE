@@ -1,0 +1,44 @@
+.stream-container { padding: 30px; }
+
+.selection-card {
+    background: #fff8f0; /* Soft warm background as seen in your screenshot */
+    text-align: center;
+    margin-bottom: 25px;
+    border: 1px solid #ffe0b2;
+}
+
+.selection-card h3 { color: #555; font-size: 18px; margin-bottom: 20px; }
+
+.selection-controls {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.form-group-stream { text-align: left; }
+.form-group-stream label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; }
+
+.form-group-stream select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 250px;
+}
+
+/* Stream Table Styling */
+.table-card-stream { padding: 0; overflow: hidden; }
+.stream-table { width: 100%; border-collapse: collapse; }
+
+.stream-table thead th {
+    background-color: #3b5bdb; /* Blue header from screenshot */
+    color: white;
+    padding: 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.stream-table tbody td { padding: 12px; border-bottom: 1px solid #eee; font-size: 13px; }
+.stream-table tbody tr:nth-child(even) { background-color: #f8f9fa; }
+
+.placeholder-row td { text-align: center; color: #999; padding: 40px; }

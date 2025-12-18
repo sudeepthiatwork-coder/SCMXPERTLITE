@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/Templates/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/account"><i class="fa-solid fa-user"></i> My Account</a>
+                    </li>
+                    <li class="nav-item user-only">
+                        <a href="/my-shipments"><i class="fa-solid fa-box-open"></i> My Shipments</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/all-shipments"><i class="fa-solid fa-boxes-stacked"></i> All Shipments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/create-shipment"><i class="fa-solid fa-ship"></i> Create New Shipment</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/device-data"><i class="fa-solid fa-satellite-dish"></i> Device Data Stream</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="logout-section">
+                <a href="/login" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="welcome-message">Hi <strong id="displayUserName">Admin</strong>, Welcome to SCMXPertlite</span>
+                <div class="user-info">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="/static/images/image.png" alt="Admin Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                
+                <div class="card action-card shipment-management">
+                    <h3 class="card-title">Manage Shipments</h3>
+                    <p>Log a new shipment or view the current fleet status.</p>
+                    <div class="action-links">
+                        <a href="/create-shipment" class="btn btn-primary">
+                            <i class="fa-solid fa-plus"></i> CREATE SHIPMENT
+                        </a>
+                        <a href="/all-shipments" class="btn btn-secondary admin-only">
+                            <i class="fa-solid fa-table"></i> VIEW ALL SHIPMENTS
+                        </a>
+                    </div>
+                    <div class="illustration-placeholder">
+                        <i class="fa-solid fa-truck-moving" style="font-size: 80px; opacity: 0.1;"></i>
+                    </div>
+                </div>
+
+                <div class="card action-card device-data-monitoring admin-only">
+                    <h3 class="card-title">Device Data Stream</h3>
+                    <p>Access real-time telemetry and IoT device information.</p>
+                    <div class="action-links">
+                        <a href="/device-data" class="btn btn-tertiary">
+                            <i class="fa-solid fa-gauge"></i> DEVICE DATA STREAM
+                        </a>
+                    </div>
+                    <div class="illustration-placeholder">
+                        <i class="fa-solid fa-satellite-dish" style="font-size: 80px; opacity: 0.1;"></i>
+                    </div>
+                </div>
+
+                <div class="card status-card">
+                    <i class="fa-solid fa-chart-area icon-shipments"></i>
+                    <h4>Total Shipments</h4>
+                    <p class="data-point" id="totalShipmentsCount">1,245</p>
+                </div>
+
+                <div class="card status-card">
+                    <i class="fa-solid fa-route icon-active"></i>
+                    <h4>Active Routes</h4>
+                    <p class="data-point" id="activeRoutesCount">87</p>
+                </div>
+                
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

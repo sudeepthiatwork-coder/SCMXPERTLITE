@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - Shipments</title>
+    <link rel="stylesheet" href="/static/Templates/dashboard.css">
+    <link rel="stylesheet" href="/static/Templates/shipment-list.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/account"><i class="fa-solid fa-user"></i> My Account</a>
+                    </li>
+                    <li class="nav-item user-only" id="navMyShipments">
+                        <a href="/my-shipments"><i class="fa-solid fa-box-open"></i> My Shipments</a>
+                    </li>
+                    <li class="nav-item admin-only" id="navAllShipments">
+                        <a href="/all-shipments"><i class="fa-solid fa-boxes-stacked"></i> All Shipments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/create-shipment"><i class="fa-solid fa-ship"></i> Create New Shipment</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/device-data"><i class="fa-solid fa-satellite-dish"></i> Device Data Stream</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="logout-section">
+                <a href="/login" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="welcome-message" id="pageTitle">Shipment List</span>
+                <div class="user-info">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="/static/images/image.png" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="shipment-list-container">
+                <div class="card list-controls">
+                    <input type="text" id="searchBar" placeholder="Search by Shipment Number, Route, or Status..." class="search-input">
+                    <div class="control-buttons">
+                        <button class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
+                        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+                    </div>
+                </div>
+                
+                <div class="card table-card">
+                    <table id="shipmentTable" class="shipment-table">
+                        <thead>
+                            <tr>
+                                <th>Shipment No.</th>
+                                <th>Route</th>
+                                <th>Container No.</th>
+                                <th>Expected Delivery</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipmentTableBody">
+                            <tr id="loadingRow">
+                                <td colspan="6" style="text-align: center;">Loading shipments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/shipment-list.js"></script>
+    
+    <script>
+        // Simple UI logic to update page title based on the route
+        const path = window.location.pathname;
+        const titleElement = document.getElementById('pageTitle');
+        if (path.includes('my-shipments')) {
+            titleElement.innerText = 'My Shipments';
+            document.getElementById('navMyShipments').classList.add('active');
+        } else {
+            titleElement.innerText = 'All Shipments';
+            document.getElementById('navAllShipments').classList.add('active');
+        }
+    </script>
+</body>
+</html>

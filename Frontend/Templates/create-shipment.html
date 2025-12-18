@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - Create New Shipment</title>
+    <link rel="stylesheet" href="/static/Templates/dashboard.css">
+    <link rel="stylesheet" href="/static/Templates/shipment-form.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/account"><i class="fa-solid fa-user"></i> My Account</a>
+                    </li>
+                    <li class="nav-item user-only"> 
+                        <a href="/my-shipments"><i class="fa-solid fa-box-open"></i> My Shipments</a>
+                    </li>
+                    <li class="nav-item admin-only"> 
+                        <a href="/all-shipments"><i class="fa-solid fa-boxes-stacked"></i> All Shipments</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="/create-shipment"><i class="fa-solid fa-ship"></i> Create New Shipment</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/device-data"><i class="fa-solid fa-satellite-dish"></i> Device Data Stream</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="logout-section">
+                <a href="/login" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="welcome-message">Create New Shipment</span>
+                <div class="user-info">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="/static/images/image.png" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="shipment-form-container">
+                <div class="card create-shipment-card">
+                    <h2 class="form-header">Create New Shipment</h2>
+                    <p class="form-description">Please fill the all details.</p>
+                    
+                    <form id="shipmentForm">
+                        <div class="form-grid">
+                            
+                            <div class="form-group">
+                                <label for="shipmentNumber">Shipment Number*</label>
+                                <input type="text" id="shipmentNumber" placeholder="Shipment Number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="containerNumber">Container Number*</label>
+                                <input type="text" id="containerNumber" placeholder="Container Number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="routeDetails">Route Details*</label>
+                                <select id="routeDetails" required>
+                                    <option value="">Select Route</option>
+                                    <option value="route1">Rotterdam to Shanghai</option>
+                                    <option value="route2">New York to Singapore</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="goodsType">Goods Type*</label>
+                                <select id="goodsType" required>
+                                    <option value="">Select Goods</option>
+                                    <option value="perishable">Perishable</option>
+                                    <option value="dry">Dry Cargo</option>
+                                    <option value="hazardous">Hazardous</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="device">Device*</label>
+                                <select id="device" required>
+                                    <option value="">Select Device</option>
+                                    <option value="device1">TRK-1001 (Active)</option>
+                                    <option value="device2">TRK-1002 (Inactive)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expectedDeliveryDate">Expected Delivery Date*</label>
+                                <input type="date" id="expectedDeliveryDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="poNumber">PO Number</label>
+                                <input type="text" id="poNumber" placeholder="PO Number">
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryNumber">Delivery Number</label>
+                                <input type="text" id="deliveryNumber" placeholder="Delivery Number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ndcNumber">NDC Number*</label>
+                                <input type="text" id="ndcNumber" placeholder="NDC Number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="batchId">Batch Id*</label>
+                                <input type="text" id="batchId" placeholder="Batch Id" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="serialNumber">Serial number of Goods*</label>
+                                <input type="text" id="serialNumber" placeholder="Serial number of Goods" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="shipmentDescription">Shipment Description</label>
+                                <input type="text" id="shipmentDescription" placeholder="Shipment Description">
+                            </div>
+
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-submit">CREATE SHIPMENT</button>
+                            <button type="button" class="btn btn-danger btn-clear" onclick="document.getElementById('shipmentForm').reset()">CLEAR DETAILS</button>
+                        </div>
+                    </form>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/shipment.js"></script>
+</body>
+</html>

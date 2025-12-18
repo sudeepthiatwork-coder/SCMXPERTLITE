@@ -1,0 +1,136 @@
+/* Custom CSS for Shipment Listing */
+
+.shipment-list-container {
+    padding: 30px;
+}
+
+/* Controls (Search/Filter/Export) */
+.list-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 20px;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+/* Table Styling */
+.table-card {
+    padding: 0; /* Table fills the card */
+    overflow-x: auto; /* Enable horizontal scroll on small screens */
+}
+
+.shipment-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.shipment-table th,
+.shipment-table td {
+    padding: 15px 20px;
+}
+
+.shipment-table thead th {
+    background-color: var(--color-primary); 
+    color: var(--color-text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    border-bottom: 3px solid var(--color-tertiary);
+}
+
+.shipment-table tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.shipment-table tbody tr:hover {
+    background-color: #f7f9fb;
+}
+
+/* Status Badges */
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-in-transit {
+    background-color: #cce5ff;
+    color: var(--color-secondary);
+}
+
+.status-delivered {
+    background-color: #d4edda;
+    color: var(--color-success);
+}
+
+.status-delayed {
+    background-color: #fce3e6;
+    color: #e74c3c;
+}
+
+/* Action Button */
+.btn-action {
+    background: none;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-action:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+/* Mobile Responsiveness (Making table vertically stacked) */
+@media (max-width: 600px) {
+    .shipment-table thead {
+        display: none; /* Hide header on small screens */
+    }
+
+    .shipment-table tbody tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+    }
+    
+    .shipment-table td {
+        display: block;
+        text-align: right;
+        padding: 5px 10px;
+        border: none;
+    }
+
+    .shipment-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        color: var(--color-primary);
+    }
+    
+    .list-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .list-controls .search-input {
+        margin-bottom: 10px;
+    }
+}

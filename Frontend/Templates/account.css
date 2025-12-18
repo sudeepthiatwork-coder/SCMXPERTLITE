@@ -1,0 +1,62 @@
+/* Custom CSS for My Account Page */
+
+.account-container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.account-card {
+    padding: 30px;
+}
+
+.account-card .card-title {
+    color: var(--color-primary);
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.account-card .card-title i {
+    margin-right: 10px;
+    color: var(--color-tertiary);
+}
+
+.account-form {
+    padding-top: 10px;
+}
+
+.form-grid-account {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 30px;
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-size: 14px;
+}
+
+.profile-details input[readonly] {
+    background-color: #f0f0f0; /* Different color for read-only fields */
+    color: #555;
+    border: none;
+}
+
+.edit-btn {
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .form-grid-account {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    }
+}

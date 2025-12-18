@@ -1,0 +1,264 @@
+/* Nautical Color Palette */
+:root {
+    --color-primary: #004d7a;       /* Dark Navy Blue (Sidebar/Buttons) */
+    --color-secondary: #0077b6;     /* Deep Ocean Blue (Accents) */
+    --color-tertiary: #00b4d8;      /* Bright Teal (Highlights) */
+    --color-background-light: #f4f7f9; /* Off-White/Light Gray for main content */
+    --color-background-sidebar: #003355; /* Very dark blue for contrast */
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-card-background: #ffffff;
+    --color-success: #2ecc71;
+    --color-warning: #f39c12;
+    --font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 1. Sidebar Styling */
+.sidebar {
+    width: 250px;
+    background-color: var(--color-background-sidebar);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+   
+}
+
+.logo-section {
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.logo-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-tertiary);
+}
+
+.logo-title i {
+    margin-right: 8px;
+}
+
+/* Navigation */
+.main-nav {
+    flex-grow: 1;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #c9e6ff; /* Lighter blue for links */
+    font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item a i {
+    margin-right: 10px;
+    width: 20px;
+}
+
+.nav-item.active a,
+.nav-item a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border-left: 5px solid var(--color-tertiary); /* Highlight line */
+    padding-left: 15px;
+}
+
+/* Logout */
+.logout-section {
+    padding: 10px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#logoutBtn {
+    display: block;
+    text-decoration: none;
+    color: #f0f0f0;
+    padding: 10px 0;
+    transition: color 0.2s;
+}
+
+#logoutBtn:hover {
+    color: #ff6b6b; /* Soft red/salmon color for log out */
+}
+
+/* 2. Main Content Area */
+.main-content {
+    flex-grow: 1;
+    padding: 0;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: var(--color-card-background);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-message {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.user-info .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 15px;
+    background-color: #ccc; /* Placeholder color */
+}
+.user-info i {
+    color: #999;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Two main cards, two smaller status cards */
+    gap: 25px;
+}
+
+/* General Card Styling */
+.card {
+    background-color: var(--color-card-background);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Action Cards (Main two sections) */
+.action-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+}
+.action-card.shipment-management {
+    grid-column: 1 / 3; /* Spans two columns */
+    background: linear-gradient(135deg, #e0f7fa, var(--color-card-background));
+}
+.action-card.device-data-monitoring {
+    grid-column: 3 / 4; 
+    background: linear-gradient(135deg, #fff3e0, var(--color-card-background)); /* Slightly different gradient */
+}
+
+.card-title {
+    color: var(--color-primary);
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.action-links {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* General Button Styling */
+.btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+    background-color: #003e63;
+}
+
+.btn-secondary {
+    background-color: var(--color-tertiary);
+    color: var(--color-text-dark);
+}
+
+.btn-secondary:hover {
+    background-color: #0099cc;
+    color: var(--color-text-light);
+}
+
+.btn-tertiary {
+    background-color: var(--color-warning); /* Use a warm, signal color for device data */
+    color: var(--color-text-dark);
+}
+
+.btn-tertiary:hover {
+    background-color: #e68a00;
+}
+
+/* Status Cards */
+.status-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.status-card i {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.icon-shipments { color: var(--color-primary); }
+.icon-active { color: var(--color-success); }
+
+.data-point {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin: 5px 0 0;
+}
+
+/* Placeholder for illustrations/icons in action cards */
+.illustration-placeholder {
+    position: absolute;
+    bottom: -10px;
+    right: 15px;
+    z-index: 0;
+    opacity: 0.1;
+}

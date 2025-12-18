@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - My Account</title>
+    <link rel="stylesheet" href="/static/Templates/dashboard.css">
+    <link rel="stylesheet" href="/static/Templates/account.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+             <div class="logo-section">
+                <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="/account"><i class="fa-solid fa-user"></i> My Account</a>
+                    </li>
+                    <li class="nav-item user-only">
+                        <a href="/my-shipments"><i class="fa-solid fa-box-open"></i> My Shipments</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/all-shipments"><i class="fa-solid fa-boxes-stacked"></i> All Shipments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/create-shipment"><i class="fa-solid fa-ship"></i> Create New Shipment</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/device-data"><i class="fa-solid fa-satellite-dish"></i> Device Data Stream</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="logout-section">
+                <a href="/login" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="welcome-message">My Account Settings</span>
+                <div class="user-info">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="/static/images/image.png" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="account-container">
+                <div class="account-card profile-details">
+                    <h3 class="card-title"><i class="fa-solid fa-id-card"></i> Profile Information</h3>
+                    <form id="profileForm" class="account-form">
+                        <div class="form-grid-account">
+                            <div class="form-group">
+                                <label for="accountName">Full Name</label>
+                                <input type="text" id="accountName" value="Loading..." readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="accountEmail">Email Address</label>
+                                <input type="email" id="accountEmail" value="Loading..." readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="accountRole">Role</label>
+                                <input type="text" id="accountRole" value="Loading..." readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="accountCompany">Company/Client</label>
+                                <input type="text" id="accountCompany" value="Loading..." readonly>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary edit-btn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+                    </form>
+                </div>
+
+                <div class="account-card password-settings">
+                    <h3 class="card-title"><i class="fa-solid fa-lock"></i> Change Password</h3>
+                    <form id="passwordForm" class="account-form">
+                        <div class="form-grid-account">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Password</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/my-account.js"></script>
+</body>
+</html>

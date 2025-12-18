@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - Sign Up</title>
+    <link rel="stylesheet" href="/static/Templates/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="signup-container">
+        <div class="form-panel">
+            <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            <h2>Create Your Account</h2>
+            
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address*</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Create a New Password*</label>
+                    <input type="password" id="password" placeholder="Enter New password" required>
+                    <span class="password-toggle"><i class="fa-solid fa-eye-slash"></i></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password*</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm New password" required>
+                    <span class="password-toggle"><i class="fa-solid fa-eye-slash"></i></span>
+                    <small id="passwordMatchError" class="error-message"></small>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I have read and accept the <a href="#">Privacy Policy</a> & <a href="#">Terms of Use</a>.</label>
+                </div>
+
+                <button type="submit" class="btn-signup">SIGN UP</button>
+            </form>
+        </div>
+        
+        <div class="welcome-panel">
+            <div class="welcome-content">
+                <h3>Welcome, Shipper!</h3>
+                <p>Sign in to manage your shipments and cargo.</p>
+                <a href="/login" class="btn-login-redirect">LOG IN</a>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMXPertlite - Device Data Stream</title>
+    <link rel="stylesheet" href="/static/Templates/dashboard.css">
+    <link rel="stylesheet" href="/static/Templates/device-stream.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1 class="logo-title"><i class="fa-solid fa-anchor"></i> SCMXPertlite</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/account"><i class="fa-solid fa-user"></i> My Account</a>
+                    </li>
+                    <li class="nav-item admin-only">
+                        <a href="/all-shipments"><i class="fa-solid fa-boxes-stacked"></i> All Shipments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/create-shipment"><i class="fa-solid fa-ship"></i> Create New Shipment</a>
+                    </li>
+                    <li class="nav-item active admin-only">
+                        <a href="/device-data"><i class="fa-solid fa-satellite-dish"></i> Device Data Stream</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="logout-section">
+                <a href="/login" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <span class="welcome-message">Device Data Stream</span>
+                <div class="user-info">
+                    <i class="fa-solid fa-bell"></i>
+                    <img src="/static/images/avatar-admin.jpg" alt="Admin Avatar" class="avatar">
+                </div>
+            </header>
+
+            <section class="stream-container">
+                <div class="card selection-card">
+                    <h3>Please Select a Device Id to See the Data Stream</h3>
+                    <div class="selection-controls">
+                        <div class="form-group-stream">
+                            <label for="deviceId">Device Id*</label>
+                            <select id="deviceId">
+                                <option value="">Select Device Id</option>
+                                <option value="4587434500">4587434500</option>
+                                <option value="4587434501">4587434501</option>
+                            </select>
+                        </div>
+                        <button id="getDeviceData" class="btn btn-primary">GET DEVICE DATA</button>
+                    </div>
+                </div>
+
+                <div class="card table-card-stream">
+                    <table class="stream-table">
+                        <thead>
+                            <tr>
+                                <th>Device Id</th>
+                                <th>Battery Level</th>
+                                <th>First Sensor temp</th>
+                                <th>Route From</th>
+                                <th>Route To</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="streamBody">
+                            <tr class="placeholder-row">
+                                <td colspan="6">Select a device to begin streaming data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/shipment.js"></script>
+</body>
+</html>
